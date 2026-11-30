@@ -1,0 +1,36 @@
+# SigmaOS-storage-manager
+
+Storage device, partition, filesystem, and mount management for SigmaOS.
+
+## Features
+
+- **Block Devices**: Disks, partitions, removable media, loop, RAM, optical
+- **SMART Health**: Ok/Failing/Unknown status tracking with attributes
+- **Partitions**: Parent device tracking, filesystem, UUID, label, bootable
+- **Mounts**: Filesystem type, options, read-only, usage percentage
+- **Usage Alerts**: Find mounts above a threshold
+- **TRIM Support**: Enable/disable discard for SSDs
+- **JSON Persistence**: `$XDG_STATE_HOME/sigmaos/storage-manager.json`
+
+## CLI
+
+```
+sigmaos-storage-manager devices
+sigmaos-storage-manager add-device <path> <type> <size_bytes>
+sigmaos-storage-manager remove-device <path>
+sigmaos-storage-manager smart <path> <ok|failing|unknown>
+sigmaos-storage-manager partitions [parent]
+sigmaos-storage-manager add-partition <path> <parent> <num> <size>
+sigmaos-storage-manager mounts
+sigmaos-storage-manager add-mount <mp> <dev> <fs> <size> <used>
+sigmaos-storage-manager remove-mount <mp>
+sigmaos-storage-manager trim <on|off>
+sigmaos-storage-manager stats
+sigmaos-storage-manager path
+```
+
+## See Also
+
+- [SigmaOS-volume-manager](https://github.com/AaryanSinghChauhan09/SigmaOS-volume-manager)
+- [SigmaOS-filesystem-manager](https://github.com/AaryanSinghChauhan09/SigmaOS-filesystem-manager)
+- [SigmaOS-backup-manager](https://github.com/AaryanSinghChauhan09/SigmaOS-backup-manager)

@@ -1,0 +1,9 @@
+[component]
+name = "storage-manager"
+description = "Storage device and filesystem management"
+version = "0.1.0"
+license = "GPL-3.0-or-later"
+category = "system"
+provides = ["block-devices", "partitions", "mounts", "smart"]
+depends = []
+entrypoint = "sigmaos-storage-manager"
