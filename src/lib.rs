@@ -297,7 +297,7 @@ impl StorageManager {
     pub fn list_partitions(&self, parent: Option<&str>) -> Vec<&Partition> {
         self.partitions
             .values()
-            .filter(|p| parent.map_or(true, |par| p.parent == par))
+            .filter(|p| parent.is_none_or(|par| p.parent == par))
             .collect()
     }
 
