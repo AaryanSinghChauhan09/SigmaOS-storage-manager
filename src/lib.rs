@@ -219,7 +219,13 @@ impl StorageManager {
             }
         }
 
-        Ok(Self { devices, partitions, mounts, trim_enabled, state_path })
+        Ok(Self {
+            devices,
+            partitions,
+            mounts,
+            trim_enabled,
+            state_path,
+        })
     }
 
     /// Persists state to disk.
@@ -411,8 +417,10 @@ mod tests {
         let path = temp_dir.path().join("storage.json");
         let mut mgr = StorageManager::new(path).unwrap();
         mgr.add_device(device("/dev/sda")).unwrap();
-        mgr.add_partition(partition("/dev/sda1", "/dev/sda")).unwrap();
-        mgr.add_partition(partition("/dev/sda2", "/dev/sda")).unwrap();
+        mgr.add_partition(partition("/dev/sda1", "/dev/sda"))
+            .unwrap();
+        mgr.add_partition(partition("/dev/sda2", "/dev/sda"))
+            .unwrap();
 
         assert_eq!(mgr.list_partitions(Some("/dev/sda")).len(), 2);
         assert_eq!(mgr.list_partitions(Some("/dev/other")).len(), 0);
@@ -432,7 +440,8 @@ mod tests {
             size_bytes: 100_000_000_000,
             used_bytes: 50_000_000_000,
             mounted_at: Utc::now(),
-        }).unwrap();
+        })
+        .unwrap();
 
         let m = mgr.get_mount("/").unwrap();
         assert_eq!(m.usage_percent(), 50.0);
@@ -453,7 +462,8 @@ mod tests {
             size_bytes: 100,
             used_bytes: 90,
             mounted_at: Utc::now(),
-        }).unwrap();
+        })
+        .unwrap();
         mgr.add_mount(MountEntry {
             mount_point: "/boot".to_string(),
             device: "/dev/sda2".to_string(),
@@ -463,7 +473,8 @@ mod tests {
             size_bytes: 100,
             used_bytes: 10,
             mounted_at: Utc::now(),
-        }).unwrap();
+        })
+        .unwrap();
 
         let high = mgr.mounts_above_threshold(80.0);
         assert_eq!(high.len(), 1);

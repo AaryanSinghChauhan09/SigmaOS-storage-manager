@@ -1,4 +1,6 @@
-use sigmaos_storage_manager::{BlockDevice, DeviceType, Filesystem, MountEntry, Partition, SmartStatus, StorageManager};
+use sigmaos_storage_manager::{
+    BlockDevice, DeviceType, Filesystem, MountEntry, Partition, SmartStatus, StorageManager,
+};
 use std::collections::HashMap;
 use std::path::PathBuf;
 use std::process;
@@ -34,9 +36,10 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     match args[1].as_str() {
         "devices" => {
             for d in mgr.list_devices() {
-                println!("{} type={:?} size={} smart={:?} rotational={} bus={:?}",
-                    d.path, d.device_type, d.size_bytes, d.smart_status,
-                    d.rotational, d.bus);
+                println!(
+                    "{} type={:?} size={} smart={:?} rotational={} bus={:?}",
+                    d.path, d.device_type, d.size_bytes, d.smart_status, d.rotational, d.bus
+                );
             }
         }
         "add-device" => {
@@ -103,13 +106,18 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         "partitions" => {
             let parent = args.get(2).map(|s| s.as_str());
             for p in mgr.list_partitions(parent) {
-                println!("{} parent={} num={} size={} fs={:?} mp={:?}",
-                    p.path, p.parent, p.number, p.size_bytes, p.filesystem, p.mount_point);
+                println!(
+                    "{} parent={} num={} size={} fs={:?} mp={:?}",
+                    p.path, p.parent, p.number, p.size_bytes, p.filesystem, p.mount_point
+                );
             }
         }
         "add-partition" => {
             if args.len() < 6 {
-                eprintln!("Usage: {} add-partition <path> <parent> <num> <size>", args[0]);
+                eprintln!(
+                    "Usage: {} add-partition <path> <parent> <num> <size>",
+                    args[0]
+                );
                 process::exit(1);
             }
             let part = Partition {
@@ -130,9 +138,14 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         }
         "mounts" => {
             for m in mgr.list_mounts() {
-                println!("{} dev={} fs={} ro={} usage={:.1}%",
-                    m.mount_point, m.device, m.filesystem.as_str(),
-                    m.read_only, m.usage_percent());
+                println!(
+                    "{} dev={} fs={} ro={} usage={:.1}%",
+                    m.mount_point,
+                    m.device,
+                    m.filesystem.as_str(),
+                    m.read_only,
+                    m.usage_percent()
+                );
             }
         }
         "add-mount" => {
@@ -184,7 +197,14 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             }
             mgr.set_trim(args[2] == "on");
             mgr.save()?;
-            println!("TRIM {}", if args[2] == "on" { "enabled" } else { "disabled" });
+            println!(
+                "TRIM {}",
+                if args[2] == "on" {
+                    "enabled"
+                } else {
+                    "disabled"
+                }
+            );
         }
         "stats" => {
             println!("Storage Statistics:");
