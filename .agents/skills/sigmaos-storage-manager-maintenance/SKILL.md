@@ -1,6 +1,6 @@
 ---
 name: sigmaos-storage-manager-maintenance
-description: Maintain SigmaOS-storage-manager (system): Storage device and filesystem management
+description: "Maintain SigmaOS-storage-manager (system): Storage device and filesystem management"
 ---
 
 # SigmaOS-storage-manager Maintenance & Parity Skill
