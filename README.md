@@ -32,5 +32,5 @@ sigmaos-storage-manager path
 ## See Also
 
 - [SigmaOS-volume-manager](https://github.com/AaryanSinghChauhan09/SigmaOS-volume-manager)
-- [SigmaOS-filesystem-manager](https://github.com/AaryanSinghChauhan09/SigmaOS-filesystem-manager)
+- [SigmaOS-filesystem-manager](https://github.com/AaryanSinghChauhan09/SigmaOS-file-manager)
 - [SigmaOS-backup-manager](https://github.com/AaryanSinghChauhan09/SigmaOS-backup-manager)
