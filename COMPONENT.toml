@@ -7,3 +7,6 @@ category = "system"
 provides = ["block-devices", "partitions", "mounts", "smart"]
 depends = []
 entrypoint = "sigmaos-storage-manager"
+
+[maturity]
+status = "implemented"
