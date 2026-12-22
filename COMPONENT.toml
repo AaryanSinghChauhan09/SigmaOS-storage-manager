@@ -8,5 +8,9 @@ provides = ["block-devices", "partitions", "mounts", "smart"]
 depends = []
 entrypoint = "sigmaos-storage-manager"
 
+[contract]
+provides = []
+depends_on = ["SigmaOS-system"]
+
 [maturity]
 status = "implemented"
