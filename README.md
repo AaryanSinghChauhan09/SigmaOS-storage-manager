@@ -31,6 +31,6 @@ sigmaos-storage-manager path
 
 ## See Also
 
-- [SigmaOS-volume-manager](https://github.com/AaryanSinghChauhan09/SigmaOS-volume-manager)
-- [SigmaOS-filesystem-manager](https://github.com/AaryanSinghChauhan09/SigmaOS-file-manager)
-- [SigmaOS-backup-manager](https://github.com/AaryanSinghChauhan09/SigmaOS-backup-manager)
+- [SigmaOS-volume-manager](https://github.com/AaryanSinghChauhan09/SigmaOS-volume-manager) — volume-manager backend-dispatch wrapper - disk/volume CLI
+- [SigmaOS-file-manager](https://github.com/AaryanSinghChauhan09/SigmaOS-file-manager) — File manager core - navigation, operations, previews; file registry CLI
+- [SigmaOS-backup-manager](https://github.com/AaryanSinghChauhan09/SigmaOS-backup-manager) — Backup job and restore point management
