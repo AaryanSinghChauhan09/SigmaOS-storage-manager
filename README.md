@@ -39,3 +39,7 @@ sigmaos-storage-manager path
 - [SigmaOS-volume-manager](https://github.com/AaryanSinghChauhan09/SigmaOS-volume-manager) — volume-manager backend-dispatch wrapper - disk/volume CLI
 - [SigmaOS-file-manager](https://github.com/AaryanSinghChauhan09/SigmaOS-file-manager) — File manager core - navigation, operations, previews; file registry CLI
 - [SigmaOS-backup-manager](https://github.com/AaryanSinghChauhan09/SigmaOS-backup-manager) — Backup job and restore point management
+
+## Depends on
+
+- [SigmaOS-system](https://github.com/AaryanSinghChauhan09/SigmaOS-system) — Base system orchestration, process supervision, and resource management
