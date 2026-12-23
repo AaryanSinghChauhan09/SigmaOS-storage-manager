@@ -4,7 +4,7 @@ description = "Storage device and filesystem management"
 version = "0.1.0"
 language = "rust"
 license = "GPL-3.0-or-later"
-category = "system"
+category = "Utilities"
 entrypoint = "sigmaos-storage-manager"
 
 [contract]
