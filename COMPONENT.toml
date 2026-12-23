@@ -2,15 +2,15 @@
 name = "SigmaOS-storage-manager"
 description = "Storage device and filesystem management"
 version = "0.1.0"
+language = "rust"
 license = "GPL-3.0-or-later"
 category = "system"
-provides = ["block-devices", "partitions", "mounts", "smart"]
-depends = []
 entrypoint = "sigmaos-storage-manager"
 
 [contract]
-provides = []
+provides = ["block-devices", "partitions", "mounts", "smart"]
 depends_on = ["SigmaOS-system"]
 
 [maturity]
 status = "Implemented"
+test_evidence = "component-ci workflow runs fmt/clippy/build/test"
