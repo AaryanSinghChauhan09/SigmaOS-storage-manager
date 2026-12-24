@@ -11,7 +11,7 @@ Apply this skill when aligning `SigmaOS-storage-manager` (`Storage, Filesystems 
 
 - **Debian Benchmark:** Debian `btrfs-progs` / `e2fsprogs` / `cryptsetup` LUKS2 FHS & initramfs integration
 - **Linux Mint Benchmark:** Linux Mint `timeshift` Btrfs/rsync pre-upgrade snapshot policy and `mintstick` safe USB flashing
-- **Contract:** `provides`: none · `depends_on`: `SigmaOS-system`
+- **Contract:** `provides`: `block-devices`, `partitions`, `mounts`, `smart` · `depends_on`: `SigmaOS-system`
 
 ## 2. Packaging, FHS & Identity Rules
 
